@@ -22,13 +22,6 @@ def load_documents(docs_path):
         documents.append(doc) 
 
 
-    #leggiamo i primi due documenti per vedere se carica correttameente
-    for i, doc in enumerate(documents[:2]):  # Show first 2 documents
-        print(f"\nDocument {i+1}:")
-        print(f"  Source: {doc.metadata['source']}")
-        print(f"  Content length: {len(doc.page_content)} characters")
-        print(f"  Content preview: {doc.page_content[:100]}...")
-        print(f"  metadata: {doc.metadata}")
 
     return documents
 
@@ -47,18 +40,6 @@ def split_documents (documents, chunk_size=800, chunk_overlap=0):
     #utilizzando il metodo che esegue lo split di tutti i doocumenti (conserva i metadati)
     chunks= text_splitters.split_documents(documents)
 
-    if chunks:
-    
-        for i, chunk in enumerate(chunks[:5]):
-            print(f"\n--- Chunk {i+1} ---")
-            print(f"Source: {chunk.metadata['source']}")
-            print(f"Length: {len(chunk.page_content)} characters")
-            print(f"Content:")
-            print(chunk.page_content)
-            print("-" * 50)
-        
-        if len(chunks) > 5:
-            print(f"\n... and {len(chunks) - 5} more chunks")
 
     #i chunks sono salvati in una lista piatta
     return chunks
