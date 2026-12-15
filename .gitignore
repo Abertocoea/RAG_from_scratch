@@ -1,0 +1,22 @@
+# Environment variables (contains API keys)
+.env
+
+# Vector database
+db/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+env/
+.env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
