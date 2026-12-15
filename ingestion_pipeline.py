@@ -50,8 +50,9 @@ def create_vector_store(chunks, persist_directory):
 
     embedding_model=OpenAIEmbeddings(
         base_url="http://localhost:8080/v1",
-        model="embedding-gemma",
-        api_key="not-needed"
+        model="qwen-embedding-0.6-Q8",
+        api_key="not-needed",
+        check_embedding_ctx_length=False
         )
 
 
