@@ -58,7 +58,7 @@ Please provide a clear, helpful answer using only the information from these doc
 prompt = ChatPromptTemplate.from_messages(
     [("system", system), ("human", human)])
 
-#prima di tutto bisonga passaree la query sia al retrival che al llm
+#sarebbe interessante mettere tutto in LCEL
 """chain= (
     {"docs": retriever | format_docs,  # Ramo 1: passa la query al retriever, poi formatta i doc in stringa
      "query": RunnablePassthrough()    # Ramo 2: lascia passare la query originale invariata
