@@ -1,6 +1,6 @@
 from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
-from langchain_text_splitters import CharacterTextSplitter
+from langchain_text_splitters import CharacterTextSplitter , RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
 
 
@@ -25,14 +25,15 @@ def load_documents(docs_path):
 
     return documents
 
-def split_documents (documents, chunk_size=800, chunk_overlap=0):
+def split_documents (documents, chunk_size=800, chunk_overlap=100):
     """splitta i documenti in chunk piu piccoli coon sovrapposizioone"""
 
     print("abbi pazienza, splitto i documenti...")
 
     #instanziamo il piu semplice splitter
-    text_splitters= CharacterTextSplitter(
+    text_splitters= RecursiveCharacterTextSplitter(
         chunk_size=chunk_size,
+        separators=["\n\n", "\n", " ", ""],
         chunk_overlap=chunk_overlap
     )
 
