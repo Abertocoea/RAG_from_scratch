@@ -1,6 +1,6 @@
 from docling.datamodel.base_models import InputFormat
 from docling.document_converter import DocumentConverter, PdfFormatOption
-from docling.datamodel.pipeline_options import PdfPipelineOptions
+from docling.datamodel.pipeline_options import PdfPipelineOptions, PictureDescriptionApiOptions
 
 from docling_core.types.doc import ImageRefMode
 
@@ -27,9 +27,20 @@ pipeline_options=PdfPipelineOptions(
     do_ocr=False,
     do_table_structure=True,
 
+    do_formula_enrichment= True,
+
     generate_picture_images=True,
-    images_scale=2.0
+    images_scale=2.0,
+
+    do_picture_description= True,
+    enable_remote_services= True
     )
+
+pipeline_options.picture_description_options=PictureDescriptionApiOptions(
+    url="http://localhost:8080/v1/chat/completions",
+    params={"model": "qwen3-vl-4b"} ,
+    prompt = "Describe only the visual content of this image. CONTENT: "
+)
 
 #instanziamo il converter e creiamo le varie oopzioni per i formati
 converter = DocumentConverter(
@@ -44,7 +55,8 @@ doc=converter.convert(source_path).document
 doc.save_as_markdown(
     output_path, 
     artifacts_dir=artifact_dir, 
-    image_mode=ImageRefMode.EMBEDDED)
+    image_mode=ImageRefMode.REFERENCED 
+    )
 #output_path.write_text(doc.export_to_markdown(),encoding="utf-8")
 
 
